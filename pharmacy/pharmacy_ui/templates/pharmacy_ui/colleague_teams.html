@@ -1,0 +1,103 @@
+<!-- pharmacy/pharmacy_ui/templates/pharmacy_ui/colleague_teams.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        h1 { color: #2c3e50; }
+        table { 
+            border-collapse: collapse; 
+            width: 100%; 
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th { 
+            background-color: #3498db; 
+            color: white; 
+            padding: 15px;
+            text-align: left;
+        }
+        td { 
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        tr:hover { background-color: #f8f9fa; }
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .delete-btn:hover { background-color: #c0392b; }
+        .stats { color: #7f8c8d; font-size: 12px; }
+        .empty { color: #95a5a6; text-align: center; padding: 40px; }
+        .api-link { color: #2980b9; text-decoration: none; }
+        .api-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    
+    {% if teams %}
+        <p>Знайдено команд: <strong>{{ teams|length }}</strong></p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Назва команди</th>
+                    <th>Очки</th>
+                    <th>Перемоги</th>
+                    <th>Поразки</th>
+                    <th>Нічиї</th>
+                    <th>Різниця голів</th>
+                    <th>Дії</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for team in teams %}
+                <tr>
+                    <td>{{ team.id }}</td>
+                    <td><strong>{{ team.name }}</strong></td>
+                    <td>{{ team.points }}</td>
+                    <td>{{ team.wins }}</td>
+                    <td>{{ team.loses }}</td>
+                    <td>{{ team.draws }}</td>
+                    <td>{{ team.goal_difference }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'delete_team' team.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="delete-btn"
+                                    onclick="return confirm('Видалити команду {{ team.name }}?')">
+                                Видалити
+                            </button>
+                        </form>
+                        <div class="stats">
+                            <a href="http://localhost:8001/api/teams/{{ team.id }}/" 
+                               target="_blank" class="api-link">API</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty">
+            <h3>Не знайдено команд</h3>
+            <p>Перевірте чи є дані в проекті колеги:</p>
+            <p><a href="http://localhost:8001/api/teams/" target="_blank" class="api-link">
+                http://localhost:8001/api/teams/
+            </a></p>
+        </div>
+    {% endif %}
+    
+    <div style="margin-top: 20px;">
+        <a href="{% url 'colleague_coaches' %}">← Перейти до тренерів</a> |
+        <a href="{% url 'medicine_list' %}">← До головної сторінки</a>
+    </div>
+</body>
+</html>

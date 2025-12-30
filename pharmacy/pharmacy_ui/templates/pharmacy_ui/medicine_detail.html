@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ medicine.medicine_name }} - Деталі</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .medicine-card { 
+            border: 2px solid #4CAF50; 
+            padding: 20px; 
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .field { margin: 10px 0; }
+        .label { font-weight: bold; color: #555; }
+        .value { color: #333; }
+        .actions { margin-top: 20px; }
+        .btn { 
+            padding: 10px 15px; 
+            margin-right: 10px; 
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-back { background: #2196F3; color: white; }
+        .btn-edit { background: #FF9800; color: white; }
+        .btn-delete { background: #f44336; color: white; }
+        .prescription-required { color: #f44336; font-weight: bold; }
+        .prescription-not-required { color: #4CAF50; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'medicine_list' %}" class="btn btn-back">← Назад до списку</a>
+        
+        <h1>💊 {{ medicine.medicine_name }}</h1>
+        
+        <div class="medicine-card">
+            <div class="field">
+                <span class="label">ID:</span>
+                <span class="value">{{ medicine.medicine_id }}</span>
+            </div>
+            
+            <div class="field">
+                <span class="label">Категорія:</span>
+                <span class="value">{{ medicine.category|default:"Не вказано" }}</span>
+            </div>
+            
+            <div class="field">
+                <span class="label">Виробник:</span>
+                <span class="value">{{ medicine.manufacturer|default:"Не вказано" }}</span>
+            </div>
+            
+            <div class="field">
+                <span class="label">Ціна:</span>
+                <span class="value">{{ medicine.price }} грн</span>
+            </div>
+            
+            <div class="field">
+                <span class="label">Кількість на складі:</span>
+                <span class="value">{{ medicine.quantity_in_stock }} шт.</span>
+            </div>
+            
+            <div class="field">
+                <span class="label">Термін придатності:</span>
+                <span class="value">{{ medicine.expiration_date|default:"Не вказано" }}</span>
+            </div>
+            
+            <div class="field">
+                <span class="label">Рецепт:</span>
+                <span class="value">
+                    {% if medicine.prescription_required %}
+                        <span class="prescription-required">⚠️ Потрібен рецепт</span>
+                    {% else %}
+                        <span class="prescription-not-required">✅ Без рецепту</span>
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="{% url 'medicine_list' %}" class="btn btn-back">📋 Список ліків</a>
+            <a href="#" class="btn btn-edit">✏️ Редагувати</a>
+            
+            <!-- Форма для видалення -->
+            <form method="post" action="{% url 'medicine_delete' medicine.medicine_id %}" 
+                style="display: inline;">
+                {% csrf_token %}
+                    <button type="submit" class="btn btn-delete">
+                        🗑️ Видалити
+                    </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

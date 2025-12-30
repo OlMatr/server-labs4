@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Аптека - Список ліків</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        a { color: #2196F3; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h1>💊 Список ліків аптеки</h1>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Назва</th>
+            <th>Категорія</th>
+            <th>Ціна</th>
+            <th>Дії</th>
+        </tr>
+        
+        {% for medicine in medicines %}
+        <tr>
+            <td>{{ medicine.medicine_id }}</td>
+            <td>{{ medicine.medicine_name }}</td>
+            <td>{{ medicine.category|default:"Немає" }}</td>
+            <td>{{ medicine.price }} грн</td>
+            <td>
+                <a href="{% url 'medicine_detail' medicine.medicine_id %}">🔍 Деталі</a>
+                <a href="#">✏️ Редагувати</a> | 
+                <a href="{% url 'medicine_delete' medicine.medicine_id %}">🗑️ Видалити</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center; color: #999;">
+                📭 Немає ліків у базі даних
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <p style="margin-top: 20px;">
+       <a href="{% url 'medicine_create' %}">➕ Додати нові ліки</a>
+    </p>
+    
+    <div style="margin-top: 30px; color: #666;">
+        <p>Усього ліків: <strong>{{ medicines|length }}</strong></p>
+    </div>
+</body>
+</html>

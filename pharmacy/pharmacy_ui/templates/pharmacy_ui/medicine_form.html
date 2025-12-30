@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Додати нові ліки</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .form-group { margin: 15px 0; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select { 
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+        }
+        .btn { 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin-right: 10px;
+        }
+        .btn-submit { background: #4CAF50; color: white; }
+        .btn-cancel { background: #999; color: white; }
+        .error { color: #f44336; background: #ffebee; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'medicine_list' %}" style="color: #2196F3;">← Назад до списку</a>
+        
+        <h1>➕ Додати нові ліки</h1>
+        
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="medicine_name">Назва ліків *</label>
+                <input type="text" id="medicine_name" name="medicine_name" 
+                       value="{{ form_data.medicine_name|default:'' }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="category">Категорія</label>
+                <input type="text" id="category" name="category" 
+                       value="{{ form_data.category|default:'' }}">
+            </div>
+            
+            <div class="form-group">
+                <label for="manufacturer">Виробник</label>
+                <input type="text" id="manufacturer" name="manufacturer" 
+                       value="{{ form_data.manufacturer|default:'' }}">
+            </div>
+           <!-- Додай цей блок у medicine_form.html після поля "Виробник": -->
+            <div class="form-group">
+                <label for="supplier_name">🔗 Постачальник (поле-зв'язок з таблицею Supplier)</label>
+                <select id="supplier_name" name="supplier_name" required>
+                    <option value="">-- Оберіть постачальника --</option>
+                    <option value="Фарма Трейд" {% if selected_supplier == "Фарма Трейд" %}selected{% endif %}>
+                        Фарма Трейд (контакт: Олег Петренко)
+                    </option>
+                    <option value="МедПостач" {% if selected_supplier == "МедПостач" %}selected{% endif %}>
+                        МедПостач (контакт: Ірина Коваленко)
+                    </option>
+                    <option value="Аптека-Сервіс" {% if selected_supplier == "Аптека-Сервіс" %}selected{% endif %}>
+                        Аптека-Сервіс (контакт: Сергій Андрущенко)
+                    </option>
+                    <option value="Безпосередньо від виробника" {% if selected_supplier == "Безпосередньо від виробника" %}selected{% endif %}>
+                        Безпосередньо від виробника
+                    </option>
+                    <option value="Інший постачальник" {% if selected_supplier == "Інший постачальник" %}selected{% endif %}>
+                        Інший постачальник
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="price">Ціна *</label>
+                <input type="number" id="price" name="price" step="0.01" 
+                       value="{{ form_data.price|default:'' }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="quantity_in_stock">Кількість на складі</label>
+                <input type="number" id="quantity_in_stock" name="quantity_in_stock" 
+                       value="{{ form_data.quantity_in_stock|default:'0' }}">
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="prescription_required" name="prescription_required" 
+                           value="1" {% if form_data.prescription_required %}checked{% endif %}>
+                    Потрібен рецепт
+                </label>
+            </div>
+            
+            <div class="form-group">
+                <button type="submit" class="btn btn-submit">💾 Зберегти</button>
+                <a href="{% url 'medicine_list' %}" class="btn btn-cancel">Скасувати</a>
+            </div>
+            
+            <p style="color: #666; font-size: 0.9em;">
+                * Поля, позначені зірочкою, обов'язкові для заповнення
+            </p>
+        </form>
+    </div>
+</body>
+</html>
